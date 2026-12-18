@@ -1,0 +1,649 @@
+:root {
+    --black: #000000;
+    --green: #00cc55;
+    --red: #ff3333;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: var(--black);
+    color: var(--green);
+    line-height: 1.6;
+}
+
+a {
+    color: var(--green);
+    text-decoration: none;
+}
+
+header {
+    border-bottom: 2px solid var(--red);
+}
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 5%;
+}
+
+.logo {
+    font-size: 24px;
+    font-weight: bold;
+}
+
+.nav-links {
+    display: flex;
+    gap: 20px;
+    list-style: none;
+}
+
+.nav-links a:hover,
+.nav-links .active {
+    color: var(--red);
+}
+
+.menu-toggle {
+    display: none;
+    background: var(--black);
+    color: var(--green);
+    border: 1px solid var(--green);
+    padding: 8px 12px;
+}
+
+.introduction {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 40px;
+    padding: 80px 10%;
+}
+
+.introduction h1 {
+    font-size: 36px;
+}
+
+.highlight,
+.skills h2 span,
+.projects h2 span {
+    color: var(--red);
+}
+
+.introduction h2 {
+    margin: 10px 0;
+}
+
+.introduction p {
+    margin-bottom: 20px;
+}
+
+.profile-image img {
+    width: 280px;
+    height: 300px;
+    object-fit: cover;
+    border: 2px solid var(--red);
+}
+
+.buttons {
+    display: flex;
+    gap: 15px;
+    margin: 20px 0;
+}
+
+.button {
+    display: inline-block;
+    background: var(--green);
+    color: var(--black);
+    padding: 10px 20px;
+    border: 2px solid var(--green);
+    border-radius: 5px;
+}
+
+.button:hover {
+    background: var(--red);
+    border-color: var(--red);
+}
+
+.button-secondary {
+    background: var(--black);
+    color: var(--red);
+    border-color: var(--red);
+}
+
+.more-button {
+    background: var(--black);
+    color: var(--green);
+    border: none;
+    border-bottom: 1px solid var(--red);
+    padding: 8px;
+}
+
+.additional-info {
+    display: none;
+    margin-top: 15px;
+}
+
+.additional-info.show {
+    display: block;
+}
+
+.skills,
+.projects {
+    text-align: center;
+    padding: 60px 10%;
+    border-top: 1px solid var(--red);
+}
+
+.skills-list {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    list-style: none;
+    margin-top: 25px;
+}
+
+.skills-list li {
+    border: 1px solid var(--green);
+    padding: 10px 20px;
+}
+
+.projects-list {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    margin: 30px 0;
+}
+
+.project {
+    border: 1px solid var(--green);
+    padding: 25px;
+}
+
+.project h3 {
+    color: var(--red);
+    margin-bottom: 10px;
+}
+
+.project p {
+    margin-bottom: 15px;
+}
+
+.project:hover {
+    border-color: var(--red);
+}
+
+footer {
+    text-align: center;
+    padding: 25px;
+    border-top: 2px solid var(--red);
+}
+
+.introduction-text {
+    margin-bottom: 20px;
+}
+
+.about-page {
+    padding: 50px 10%;
+}
+
+.about-introduction {
+    text-align: center;
+    padding: 30px 0;
+}
+
+.about-introduction h1 {
+    font-size: 36px;
+    margin-bottom: 20px;
+}
+
+.about-introduction h1 span,
+.about-section h2 span {
+    color: var(--red);
+}
+
+.about-introduction p {
+    max-width: 800px;
+    margin: auto;
+}
+
+.about-section {
+    padding: 35px 0;
+    border-top: 1px solid var(--red);
+}
+
+.about-section h2 {
+    margin-bottom: 20px;
+}
+
+.about-section h3 {
+    color: var(--red);
+    margin: 20px 0 10px;
+}
+
+.about-section p {
+    margin-bottom: 15px;
+}
+
+.about-skills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    list-style: none;
+    margin-top: 20px;
+}
+
+.about-skills li {
+    border: 1px solid var(--green);
+    padding: 10px 20px;
+}
+
+.about-button {
+    background: var(--green);
+    color: var(--black);
+    border: 1px solid var(--green);
+    padding: 10px 20px;
+    margin-top: 10px;
+    cursor: pointer;
+}
+
+.about-button:hover {
+    background: var(--red);
+    border-color: var(--red);
+}
+
+.goal-information {
+    display: none;
+    margin-top: 20px;
+    padding: 20px;
+    border-left: 2px solid var(--red);
+}
+
+.goal-information.show {
+    display: block;
+}
+
+.skills-page {
+    padding: 50px 10%;
+}
+
+.skills-introduction {
+    text-align: center;
+    padding: 30px 0 50px;
+}
+
+.skills-introduction h1 {
+    font-size: 36px;
+    margin-bottom: 20px;
+}
+
+.skills-introduction h1 span {
+    color: var(--red);
+}
+
+.skills-introduction p {
+    max-width: 800px;
+    margin: auto;
+}
+
+.skill-category {
+    margin-bottom: 25px;
+    border: 1px solid var(--green);
+}
+
+.category-button {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: var(--black);
+    color: var(--green);
+    border: none;
+    padding: 20px;
+    font-size: 18px;
+    text-align: left;
+    cursor: pointer;
+}
+
+.category-button:hover {
+    color: var(--red);
+}
+
+.category-button span {
+    color: var(--red);
+    font-size: 24px;
+}
+
+.category-content {
+    display: none;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    padding: 20px;
+}
+
+.category-content.show {
+    display: grid;
+}
+
+.skill-card {
+    border: 1px solid var(--red);
+    padding: 20px;
+    text-align: center;
+}
+
+.skill-card h3 {
+    color: var(--red);
+    margin-bottom: 10px;
+}
+
+.skill-card p {
+    font-size: 14px;
+}
+
+.projects-page {
+    padding: 50px 8%;
+}
+
+.projects-introduction {
+    text-align: center;
+    padding: 30px 0 40px;
+}
+
+.projects-introduction h1 {
+    font-size: 36px;
+    margin-bottom: 20px;
+}
+
+.projects-introduction h1 span {
+    color: var(--red);
+}
+
+.projects-introduction p {
+    max-width: 800px;
+    margin: auto;
+}
+
+.project-controls {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+#projectSearch {
+    width: 100%;
+    max-width: 500px;
+    padding: 12px;
+    background: var(--black);
+    color: var(--green);
+    border: 1px solid var(--green);
+    margin-bottom: 20px;
+}
+
+#projectSearch::placeholder {
+    color: var(--green);
+}
+
+.project-filters {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.filter-button {
+    background: var(--black);
+    color: var(--green);
+    border: 1px solid var(--green);
+    padding: 10px 18px;
+    cursor: pointer;
+}
+
+.filter-button:hover,
+.filter-button.active {
+    background: var(--green);
+    color: var(--black);
+}
+
+.project-gallery {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.portfolio-project {
+    border: 1px solid var(--green);
+    display: flex;
+    flex-direction: column;
+}
+
+.portfolio-project img {
+    width: 100%;
+    height: 190px;
+    object-fit: cover;
+    border-bottom: 1px solid var(--red);
+}
+
+.project-content {
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+}
+
+.project-content h2 {
+    color: var(--red);
+    font-size: 20px;
+    margin-bottom: 12px;
+}
+
+.project-content p {
+    margin-bottom: 15px;
+}
+
+.project-technologies {
+    color: var(--green);
+    font-size: 14px;
+}
+
+.details-button {
+    background: var(--black);
+    color: var(--green);
+    border: 1px solid var(--red);
+    padding: 9px;
+    cursor: pointer;
+    margin-bottom: 15px;
+}
+
+.details-button:hover {
+    background: var(--red);
+    color: var(--black);
+}
+
+.project-details {
+    display: none;
+    border-left: 2px solid var(--red);
+    padding: 10px;
+    margin-bottom: 15px;
+}
+
+.project-details.show {
+    display: block;
+}
+
+.project-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-top: auto;
+}
+
+.project-links a {
+    border-bottom: 1px solid var(--green);
+    padding-bottom: 3px;
+}
+
+.project-links a:hover {
+    color: var(--red);
+    border-color: var(--red);
+}
+
+.portfolio-project.hidden {
+    display: none;
+}
+
+.no-projects {
+    display: none;
+    text-align: center;
+    padding: 30px;
+}
+
+.no-projects.show {
+    display: block;
+}
+
+.contact-page {
+    padding: 40px 10%;
+}
+
+.contact-introduction {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.contact-introduction h1 {
+    color: var(--red);
+    font-size: 36px;
+}
+
+.contact-information {
+    margin-bottom: 40px;
+}
+
+.contact-information h2,
+.contact-form-section h2 {
+    color: var(--green);
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.contact-details {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+}
+
+.contact-card {
+    background: var(--black);
+    border: 1px solid var(--green);
+    padding: 20px;
+    text-align: center;
+}
+
+.contact-card h3 {
+    color: var(--red);
+    margin-bottom: 10px;
+}
+
+.contact-card a {
+    color: var(--green);
+}
+
+.contact-form-section {
+    max-width: 650px;
+    margin: 0 auto;
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    color: var(--green);
+}
+
+.form-group input,
+.form-group textarea {
+    width: 100%;
+    padding: 12px;
+    background: var(--black);
+    color: var(--green);
+    border: 1px solid var(--green);
+    font-family: Arial, sans-serif;
+    font-size: 16px;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+    outline: 2px solid var(--red);
+}
+
+.contact-button {
+    background: var(--green);
+    color: var(--black);
+    border: none;
+    padding: 12px 25px;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+.contact-button:hover {
+    background: var(--red);
+}
+
+.error-message {
+    color: var(--red);
+    font-size: 14px;
+    margin-top: 5px;
+}
+
+#successMessage {
+    color: var(--green);
+    margin-top: 20px;
+    font-weight: bold;
+}
+
+.site-footer {
+    background: var(--black);
+    border-top: 2px solid var(--green);
+    padding: 30px 10%;
+    text-align: center;
+    margin-top: 40px;
+}
+
+.site-footer h3 {
+    color: var(--red);
+    margin-bottom: 10px;
+}
+
+.site-footer p {
+    margin-bottom: 20px;
+}
+
+.footer-navigation,
+.footer-socials {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 20px;
+    margin: 15px 0;
+}
+
+.footer-navigation a,
+.footer-socials a {
+    color: var(--green);
+    text-decoration: none;
+}
+
+.footer-navigation a:hover,
+.footer-socials a:hover {
+    color: var(--red);
+    text-decoration: underline;
+}

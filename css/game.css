@@ -1,0 +1,63 @@
+.game-page {
+    text-align: center;
+    padding: 40px 10%;
+}
+
+.game-page h1 {
+    color: var(--red);
+    font-size: 36px;
+}
+
+.game-page h2 {
+    margin: 20px;
+}
+
+.game-board {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    max-width: 330px;
+    margin: 25px auto;
+}
+
+.game-cell {
+    height: 100px;
+    background: var(--black);
+    color: var(--green);
+    border: 2px solid var(--green);
+    font-size: 45px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.game-cell:hover:not(:disabled) {
+    border-color: var(--red);
+}
+
+.game-cell:disabled {
+    cursor: not-allowed;
+}
+
+.game-controls {
+    margin: 20px;
+}
+
+.game-controls button {
+    background: var(--green);
+    color: var(--black);
+    border: none;
+    padding: 12px 25px;
+    margin: 5px;
+    cursor: pointer;
+}
+
+.game-controls button:hover {
+    background: var(--red);
+}
+
+@media screen and (max-width: 500px) {
+    .game-cell {
+        height: 80px;
+        font-size: 35px;
+    }
+}

@@ -1,0 +1,75 @@
+﻿<!DOCTYPE html>
+
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+    <title>Total Damage</title>
+</head>
+<body>
+
+    <h2>Total Damage Calculator</h2>
+
+    <input type="number" id="hit" placeholder="Enter a hit">
+    <button onclick="addHit()">Add Hit</button>
+
+    <p id="hitList">Hits: </p>
+
+    <button onclick="calculateDamage()">Calculate Damage</button>
+
+    <p id="output"></p>
+
+    <script>
+        let hits = [];
+
+        function addHit() {
+            let input = document.getElementById("hit").value;
+            let hit = input.trim() === "" ? NaN : Number(input);
+
+            hits.push(hit);
+
+            document.getElementById("hitList").innerHTML =
+                "Hits: " + hits.join(", ");
+
+            document.getElementById("hit").value = "";
+        }
+
+        function totaldamage(...hits) {
+            let total = 0;
+            let invalid = [];
+
+            for (let hit of hits) {
+                if (Number.isFinite(hit) && hit > 0) {
+                    total += hit;
+                }
+                else {
+                    invalid.push(hit);
+                }
+            }
+
+            return { total, invalid };
+        }
+
+        function calculateDamage() {
+            let result = totaldamage(...hits);
+
+            let message = "Input: hits = [" + hits + "]<br>";
+            message += "Output = " + result.total + "<br>";
+
+            if (result.invalid.length > 0) {
+                message += "Invalid values ignored: " +
+                    result.invalid.join(", ") + "<br>";
+            }
+
+            if (result.total === 0) {
+                message += "No valid numbers were provided.";
+            }
+            else {
+                message += "Explanation: Valid hits were added together to get " +
+                    result.total + ".";
+            }
+
+            document.getElementById("output").innerHTML = message;
+        }
+    </script>
+
+</body>
+</html>

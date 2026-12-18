@@ -1,0 +1,306 @@
+﻿
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>Coin Chaser</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #1b1b2f;
+            color: #eee;
+            margin: 0;
+        }
+
+        main {
+            max-width: 640px;
+            margin: 24px auto;
+            padding: 0 16px;
+        }
+
+        h1 {
+            color: #ffd460;
+        }
+
+        button {
+            padding: 8px 14px;
+            border: none;
+            border-radius: 6px;
+            background: #e43f5a;
+            color: #fff;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+            button:disabled {
+                background: #666;
+                cursor: not-allowed;
+            }
+
+        .stats {
+            display: flex;
+            gap: 24px;
+            margin: 12px 0;
+            font-size: 18px;
+        }
+
+        #board {
+            display: grid;
+            grid-template-columns: repeat(15, 1fr);
+            gap: 1px;
+            width: 100%;
+            max-width: 600px;
+            aspect-ratio: 1;
+            background: #0f3460;
+            border: 3px solid #ffd460;
+        }
+
+        .cell {
+            background: #16213e;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: clamp(10px, 3vw, 22px);
+        }
+
+        #message {
+            min-height: 28px;
+            margin: 12px 0;
+            font-size: 22px;
+            font-weight: bold;
+            color: #ffd460;
+        }
+    </style>
+</head>
+
+<body>
+    <main>
+        <h1>Coin Chase</h1>
+
+        <p>
+            Collect as many coins 🪙 as you can in 30 seconds.
+            Move with the arrow keys or WASD. Space bar = pause.
+        </p>
+
+        <button id="startBtn">Start</button>
+        <button id="pauseBtn" disabled>Pause</button>
+
+        <div class="stats">
+            <span>Score: <b id="score">0</b></span>
+            <span>Coins: <b id="coins">0</b></span>
+            <span>Time: <b id="time">30</b>s</span>
+        </div>
+
+        <div id="board"></div>
+
+        <div id="message"></div>
+    </main>
+
+    <script>const board = document.getElementById("board");
+        const startBtn = document.getElementById("startBtn");
+        const pauseBtn = document.getElementById("pauseBtn");
+        const scoreDisplay = document.getElementById("score");
+        const coinsDisplay = document.getElementById("coins");
+        const timeDisplay = document.getElementById("time");
+        const message = document.getElementById("message");
+
+        const boardSize = 15;
+        const totalCells = boardSize * boardSize;
+
+        let player = 112;
+        let coin = -1;
+        let score = 0;
+        let coinsCollected = 0;
+        let timeLeft = 30;
+
+        let timer = null;
+        let gameRunning = false;
+        let paused = false;
+
+        function createBoard() {
+            board.innerHTML = "";
+
+            for (let i = 0; i < totalCells; i++) {
+                let cell = document.createElement("div");
+                cell.classList.add("cell");
+                board.appendChild(cell);
+            }
+        }
+
+        function placeCoin() {
+            let emptyCells = [];
+
+            for (let i = 0; i < totalCells; i++) {
+                if (i !== player) {
+                    emptyCells.push(i);
+                }
+            }
+
+            coin = emptyCells[Math.floor(Math.random() * emptyCells.length)];
+        }
+
+        function drawBoard() {
+            const cells = board.children;
+
+            for (let i = 0; i < totalCells; i++) {
+                cells[i].textContent = "";
+            }
+
+            cells[player].textContent = "🙂";
+            cells[coin].textContent = "💰";
+        }
+
+        function updateStats() {
+            scoreDisplay.textContent = score;
+            coinsDisplay.textContent = coinsCollected;
+            timeDisplay.textContent = timeLeft;
+        }
+
+        function startGame() {
+            clearInterval(timer);
+
+            player = 112;
+            score = 0;
+            coinsCollected = 0;
+            timeLeft = 30;
+
+            gameRunning = true;
+            paused = false;
+
+            message.textContent = "";
+
+            pauseBtn.disabled = false;
+            pauseBtn.textContent = "Pause";
+
+            createBoard();
+            placeCoin();
+            drawBoard();
+            updateStats();
+
+            timer = setInterval(function() {
+                timeLeft--;
+                updateStats();
+
+                if (timeLeft <= 0) {
+                    endGame();
+                }
+            }, 1000);
+        }
+
+        function movePlayer(direction) {
+            if (!gameRunning || paused) {
+                return;
+            }
+
+            let row = Math.floor(player / boardSize);
+            let col = player % boardSize;
+
+            if (direction === "up" && row > 0) {
+                player -= boardSize;
+            }
+
+            else if (direction === "down" && row < boardSize - 1) {
+                player += boardSize;
+            }
+
+            else if (direction === "left" && col > 0) {
+                player--;
+            }
+
+            else if (direction === "right" && col < boardSize - 1) {
+                player++;
+            }
+
+            if (player === coin) {
+                score += 10;
+                coinsCollected++;
+
+                placeCoin();
+                updateStats();
+            }
+
+            drawBoard();
+        }
+
+        function togglePause() {
+            if (!gameRunning) {
+                return;
+            }
+
+            if (paused) {
+                paused = false;
+                pauseBtn.textContent = "Pause";
+                message.textContent = "";
+
+                timer = setInterval(function() {
+                    timeLeft--;
+                    updateStats();
+
+                    if (timeLeft <= 0) {
+                        endGame();
+                    }
+                }, 1000);
+            }
+
+            else {
+                paused = true;
+                clearInterval(timer);
+
+                pauseBtn.textContent = "Resume";
+                message.textContent = "Game Paused";
+            }
+        }
+
+        function endGame() {
+            clearInterval(timer);
+
+            gameRunning = false;
+            paused = false;
+
+            pauseBtn.disabled = true;
+            pauseBtn.textContent = "Pause";
+
+            message.textContent =
+                "Time's up! Coins collected: " +
+                coinsCollected + " | Final score: " + score;
+        }
+
+        startBtn.addEventListener("click", startGame);
+
+        pauseBtn.addEventListener("click", togglePause);
+
+        document.addEventListener("keydown", function(event) {
+            let key = event.key.toLowerCase();
+
+            if (key === " " && gameRunning) {
+                event.preventDefault();
+                togglePause();
+                return;
+            }
+
+            if (key === "arrowup" || key === "w") {
+                event.preventDefault();
+                movePlayer("up");
+            }
+
+            else if (key === "arrowdown" || key === "s") {
+                event.preventDefault();
+                movePlayer("down");
+            }
+
+            else if (key === "arrowleft" || key === "a") {
+                event.preventDefault();
+                movePlayer("left");
+            }
+
+            else if (key === "arrowright" || key === "d") {
+                event.preventDefault();
+                movePlayer("right");
+            }
+        });
+
+        createBoard();
+        drawBoard();</script>
+</body>
+</html>

@@ -1,0 +1,54 @@
+﻿<!DOCTYPE html>
+
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+    <meta charset="utf-8" />
+    <title>Part E</title>
+</head>
+<body>
+    <script>
+        let keyboardPrice = 45;
+        let keyboardQuantity = 2;
+
+        let mousePrice = 25;
+        let mouseQuantity = 3;
+
+        let headphonesPrice = 60;
+        let headphonesQuantity = 1;
+
+        let usbPrice = 15;
+        let usbQuantity = 4;
+
+        let keyboardTotal = keyboardPrice * keyboardQuantity;
+        let mouseTotal = mousePrice * mouseQuantity;
+        let headphonesTotal = headphonesPrice * headphonesQuantity;
+        let usbTotal = usbPrice * usbQuantity;
+
+        let finalTotal = keyboardTotal + mouseTotal + headphonesTotal + usbTotal;
+
+        document.write("<pre>");
+        document.write("====================================<br>");
+        document.write("          COMPUTER STORE<br>");
+        document.write("====================================<br><br>");
+
+        document.write("Product       Price    Qty    Total<br><br>");
+
+        document.write("Keyboard      $" + keyboardPrice + "       " + keyboardQuantity + "      $" + keyboardTotal + "<br>");
+        document.write("Mouse         $" + mousePrice + "       " + mouseQuantity + "      $" + mouseTotal + "<br>");
+        document.write("Headphones    $" + headphonesPrice + "       " + headphonesQuantity + "      $" + headphonesTotal + "<br>");
+        document.write("USB Drive     $" + usbPrice + "       " + usbQuantity + "      $" + usbTotal + "<br><br>");
+
+        document.write("====================================<br>");
+        document.write("FINAL TOTAL:                $" + finalTotal + "<br>");
+        document.write("====================================");
+        document.write("</pre>");
+
+        console.log("COMPUTER STORE");
+        console.log("Keyboard: $" + keyboardPrice + " x " + keyboardQuantity + " = $" + keyboardTotal);
+        console.log("Mouse: $" + mousePrice + " x " + mouseQuantity + " = $" + mouseTotal);
+        console.log("Headphones: $" + headphonesPrice + " x " + headphonesQuantity + " = $" + headphonesTotal);
+        console.log("USB Drive: $" + usbPrice + " x " + usbQuantity + " = $" + usbTotal);
+        console.log("FINAL TOTAL: $" + finalTotal);</script>
+
+</body>
+</html>

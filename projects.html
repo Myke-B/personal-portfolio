@@ -1,0 +1,350 @@
+﻿<!DOCTYPE html>
+
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+    <meta charset="utf-8" />
+    <title>Portfolio! - PROJECTS</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <script src="js/projects.js" defer></script>
+</head>
+<body>
+
+    <header>
+        <nav class="navbar">
+            <a href="index.html" class="logo">MyPortfolio</a>
+
+            <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation" aria-expanded="false">
+                ☰
+            </button>
+
+            <ul class="nav-links" id="navLinks">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="skills.html">Skills</a></li>
+                <li><a href="projects.html" class="active">Projects</a></li>
+                <li><a href="game.html">Game</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="projects-page">
+
+        <section class="projects-introduction">
+            <h1>My <span>Projects</span></h1>
+
+            <p>
+                Here you will find programming projects and exercises
+                I have worked on throughout my studies. Each project
+                demonstrates skills and concepts I have developed.
+            </p>
+        </section>
+
+        <section class="project-controls">
+
+            <input type="text"
+                   id="projectSearch"
+                   placeholder="Search projects..."
+                   aria-label="Search projects">
+
+            <div class="project-filters">
+                <button class="filter-button active" data-filter="all">All</button>
+                <button class="filter-button" data-filter="javascript">JavaScript</button>
+                <button class="filter-button" data-filter="web">Web Development</button>
+                <button class="filter-button" data-filter="game">Game</button>
+            </div>
+
+            <p id="projectCount">Showing all projects</p>
+
+        </section>
+
+        <section class="project-gallery" id="projectGallery">
+
+            <article class="portfolio-project" data-category="javascript web game">
+                <img src="images/projects/snake.png" alt="Snake screenshot">
+
+                <div class="project-content">
+                    <h2>Fall 2026 Final Exam Questions</h2>
+
+                    <p>
+                        A list of links to the HTML pages I had to make
+                        for my final exam for the fall semester 2026.
+
+                    <p class="project-technologies">
+                        HTML, CSS, JavaScript
+                    </p>
+
+                    <button class="details-button">More Details</button>
+
+                    <div class="project-details">
+                        <p>
+                            Included in this project is a snake-like game, 
+                            a player registration, a simon says game, 
+                            and a damage calculator.
+                        </p>
+                    </div>
+
+                    <div class="project-links">
+                        <a href="projects/HTML Final/index.html">View Project</a>
+                    </div>
+                </div>
+            </article>
+
+            <article class="portfolio-project" data-category="javascript web game">
+                <img src="images/projects/coinchaser.png" alt="Coin Chaser Game screenshot">
+
+                <div class="project-content">
+                    <h2>Coin Chase Game</h2>
+
+                    <p>
+                        A browser game where the player collects 
+                        bags of coins while a timer runs down.
+                    </p>
+
+                    <p class="project-technologies">
+                        HTML, CSS, JavaScript
+                    </p>
+
+                    <button class="details-button">More Details</button>
+
+                    <div class="project-details">
+                        <p>
+                            This project demonstrates JavaScript game logic,
+                            player interaction, and score management.
+                        </p>
+                    </div>
+
+                    <div class="project-links">
+                        <a href="projects/Coin Chaser/index.html">View Project</a>
+                    </div>
+                </div>
+            </article>
+
+            <article class="portfolio-project" data-category="javascript web game">
+                <img src="images/projects/yournextobjective.png" alt="Your Next Objective screenshot">
+
+                <div class="project-content">
+                    <h2>Your Next Objective</h2>
+
+                    <p>
+                        An interactive story where users enter answers
+                        to direct a spy to complete his mission.
+                    </p>
+
+                    <p class="project-technologies">
+                        HTML, CSS, JavaScript
+                    </p>
+
+                    <button class="details-button">More Details</button>
+
+                    <div class="project-details">
+                        <p>
+                            This game was made for GAMERella's 2026 Game Jam.
+                        </p>
+                    </div>
+
+                    <div class="project-links">
+                        <a href="projects/YourNextObjective V1/index.html">View Project</a>
+                        <a href="https://github.com/Myke-B/SuperSecretSpyGamerellaGame" target="_blank" rel="noopener noreferrer">Source Code</a>
+                    </div>
+                </div>
+            </article>
+
+            <article class="portfolio-project" data-category="javascript web">
+
+                <div class="project-content">
+                    <h2>Product Management Application</h2>
+
+                    <p>
+                        A product management application that allows users
+                        to create, view, update, and delete products.
+                    </p>
+
+                    <p class="project-technologies">
+                        HTML, CSS, JavaScript
+                    </p>
+
+                    <button class="details-button">More Details</button>
+
+                    <div class="project-details">
+                        <p>
+                            This project uses an ArrayList-style JavaScript
+                            array as local storage for product information
+                            and demonstrates CRUD operations.
+                        </p>
+                    </div>
+
+                    <div class="project-links">
+                        <a href="projects/Formative 9/index.html">View Project</a>
+                    </div>
+                </div>
+            </article>
+
+            <article class="portfolio-project" data-category="game">
+                <img src="images/projects/pumpkin.png" alt="Pumpkin Bounce screenshot">
+
+                <div class="project-content">
+                    <h2>Pumpkin Bouncer</h2>
+
+                    <p>
+                        A small Unreal Engine 5 game made for the LCI Spooktober Jam,
+                        where the premise is to bounce a pumpkin as many times as you can.
+                    </p>
+
+                    <p class="project-technologies">
+                        UE5 Blueprints, C#, C++
+                    </p>
+
+                    <div class="project-links">
+                        <a href="https://github.com/Myke-B/PumpkinBounce" target="_blank" rel="noopener noreferrer">Source Code</a>
+                    </div>
+                </div>
+            </article>
+
+            <article class="portfolio-project" data-category="javascript web">
+
+                <div class="project-content">
+                    <h2>Intro to JavaScript</h2>
+
+                    <p>
+                        A list of links to the HTML pages that I made
+                        to learn the basics of JavaScript.
+                    </p>
+
+                    <p class="project-technologies">
+                        HTML, CSS, JavaScript
+                    </p>
+
+                    <button class="details-button">More Details</button>
+
+                    <div class="project-details">
+                        <p>
+                            Included in this project is an intro, a profile,
+                            a calculator, an updating student profile, a bill,
+                            and a student profile with hidden information.
+                        </p>
+                    </div>
+
+                    <div class="project-links">
+                        <a href="projects/Formative 8/index.html">View Project</a>
+                    </div>
+                </div>
+            </article>
+
+            <article class="portfolio-project" data-category="web">
+
+                <div class="project-content">
+                    <h2>Fall 2026 Midterm Exam Questions</h2>
+
+                    <p>
+                        A list of links to the HTML pages I had to make
+                        for my midterm exam for the fall semester 2026.
+                    </p>
+
+                    <p class="project-technologies">
+                        HTML, CSS
+                    </p>
+
+                    <button class="details-button">More Details</button>
+
+                    <div class="project-details">
+                        <p>
+                            Included in this project is a table, a list,
+                            a form and an unfinished page about canadian exploration.
+                        </p>
+                    </div>
+
+                    <div class="project-links">
+                        <a href="projects/Midterm Internet/index.html">View Project</a>
+                    </div>
+                </div>
+            </article>
+
+            <article class="portfolio-project" data-category="web">
+
+                <div class="project-content">
+                    <h2>Introduction to lists</h2>
+
+                    <p>
+                        A simple HTML project thet makes use of different list types.
+                    </p>
+
+                    <p class="project-technologies">
+                        HTML
+                    </p>
+
+                    <button class="details-button">More Details</button>
+
+                    <div class="project-details">
+                        <p>
+                            Aribtrary lists to show us how to make lists.
+                        </p>
+                    </div>
+
+                    <div class="project-links">
+                        <a href="projects/formative 2/index.html">View Project</a>
+                    </div>
+                </div>
+            </article>
+
+            <article class="portfolio-project" data-category="web">
+
+                <div class="project-content">
+                    <h2>First HTML Project</h2>
+
+                    <p>
+                        The first HTML assignment given to us.
+                    </p>
+
+                    <p class="project-technologies">
+                        HTML
+                    </p>
+
+                    <button class="details-button">More Details</button>
+
+                    <div class="project-details">
+                        <p>
+                            An about me with no css or javascript.
+                        </p>
+                    </div>
+
+                    <div class="project-links">
+                        <a href="projects/formative html/index.html">View Project</a>
+                    </div>
+                </div>
+            </article>
+
+        </section>
+
+        <p id="noProjects" class="no-projects">
+            No projects match your search.
+        </p>
+
+    </main>
+
+    <footer class="site-footer">
+
+        <h3>Mykal A. Blandino</h3>
+
+        <p>&copy; <span id="currentYear"></span> Mykal A. Blandino. All Rights Reserved.</p>
+
+        <div class="footer-navigation">
+            <a href="index.html">Home</a>
+            <a href="about.html">About</a>
+            <a href="skills.html">Skills</a>
+            <a href="projects.html">Projects</a>
+            <a href="game.html">Game</a>
+            <a href="contact.html">Contact</a>
+        </div>
+
+        <div class="footer-socials">
+            <a href="https://github.com/Myke-B" target="_blank">GitHub</a>
+            <a href="https://www.linkedin.com/in/mykal-blandino-93aa6537b/" target="_blank">LinkedIn</a>
+        </div>
+
+    </footer>
+
+</body>
+</html>

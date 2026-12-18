@@ -1,0 +1,472 @@
+﻿<!DOCTYPE html>
+
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+    <style>
+    * {
+        box-sizing: border-box;
+    }
+
+    body {
+        font-family: Arial, sans-serif;
+        margin: 0;
+        background: white;
+        color: #333;
+    }
+
+    .container {
+        width: 95%;
+        margin: 10px auto 30px;
+        background: #f3f6fc;
+        min-height: 400px;
+        padding-bottom: 30px;
+    }
+
+    header {
+        text-align: center;
+        padding: 15px;
+        background: #f3f6fc;
+    }
+
+        header h1 {
+            color: #4caf50;
+            font-size: 26px;
+            margin: 0;
+        }
+
+    nav {
+        background: #4caf50;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 12px 15px;
+    }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-size: 13px;
+            padding: 8px 12px;
+        }
+
+            nav a:hover,
+            nav a.active {
+                background: #419645;
+                border-radius: 3px;
+            }
+
+    .view {
+        display: none;
+        padding: 20px;
+    }
+
+        .view.active {
+            display: block;
+        }
+
+        .view h2 {
+            text-align: center;
+            margin: 10px 0 40px;
+            font-size: 22px;
+        }
+
+    form {
+        width: 50%;
+        max-width: 450px;
+        margin: auto;
+        background: white;
+        padding: 20px;
+        border-radius: 8px;
+        box-shadow: 0 3px 8px rgba(0, 0, 0, 0.12);
+    }
+
+    input,
+    textarea,
+    select {
+        display: block;
+        width: 100%;
+        padding: 12px;
+        margin: 10px 0;
+        border: 1px solid #ddd;
+        border-radius: 5px;
+        font-size: 13px;
+    }
+
+    textarea {
+        resize: vertical;
+        min-height: 70px;
+    }
+
+    button {
+        width: 100%;
+        padding: 12px;
+        border: none;
+        background: #4caf50;
+        color: white;
+        cursor: pointer;
+        border-radius: 4px;
+        font-size: 13px;
+    }
+
+        button:hover {
+            background: #419645;
+        }
+
+    #read button {
+        width: auto;
+        display: block;
+        margin: 0 auto 20px;
+    }
+
+    .product-table-container {
+        width: 90%;
+        max-width: 900px;
+        margin: auto;
+        background: white;
+        padding: 20px;
+        border-radius: 8px;
+        box-shadow: 0 3px 8px rgba(0, 0, 0, 0.12);
+    }
+
+        .product-table-container h2 {
+            margin: 10px 0 25px;
+        }
+
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 13px;
+    }
+
+    th {
+        background: #4caf50;
+        color: white;
+        text-align: left;
+        padding: 12px;
+    }
+
+    td {
+        padding: 12px;
+    }
+
+    tr:nth-child(even) {
+        background: #f0f0f0;
+    }
+
+    tr:nth-child(odd) {
+        background: white;
+    }
+
+    .product {
+        background: white;
+        padding: 15px;
+        margin: 10px auto;
+        width: 90%;
+        border-radius: 5px;
+        box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    }
+
+    .delete-button {
+        background: #d9534f;
+        margin-top: 10px;
+    }
+
+        .delete-button:hover {
+            background: #c9302c;
+        }
+
+    .edit-button {
+        background: #2980b9;
+    }
+
+    #update select {
+        width: 50%;
+        margin: 0 auto 20px;
+    }
+
+    #update form {
+        margin-top: 10px;
+    }
+
+    #delete h2 {
+        margin-bottom: 30px;
+    }
+
+    @media screen and (max-width: 700px) {
+        nav {
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+            nav a {
+                padding: 8px;
+            }
+
+        form {
+            width: 95%;
+        }
+
+        .product-table-container {
+            width: 100%;
+            overflow-x: auto;
+        }
+
+        table {
+            min-width: 500px;
+        }
+    }
+</style>
+    <meta charset="utf-8" />
+    <title>Formative 9</title>
+    <script>
+    let products = [];
+        let nextId = 1;
+
+        function showView(viewName, event) {
+            document.querySelectorAll(".view").forEach(function (view) {
+                view.classList.remove("active");
+            });
+
+            document.getElementById(viewName).classList.add("active");
+
+            document.querySelectorAll("nav a").forEach(function (link) {
+                link.classList.remove("active");
+            });
+
+            event.currentTarget.classList.add("active");
+
+            if (viewName === "read") {
+                readProducts();
+            }
+
+            if (viewName === "update") {
+                loadUpdateList();
+            }
+
+            if (viewName === "delete") {
+                loadDeleteList();
+            }
+        }
+
+        function createProduct(event) {
+            event.preventDefault();
+
+            let name = document.getElementById("productName").value;
+            let description = document.getElementById("productDescription").value;
+            let price = parseFloat(document.getElementById("productPrice").value);
+
+            let product = {
+                id: nextId++,
+                name: name,
+                description: description,
+                price: price
+            };
+
+            products.push(product);
+
+            document.getElementById("createMessage").textContent = "Product created successfully!";
+
+            event.target.reset();
+        }
+
+        function readProducts() {
+            let productList = document.getElementById("productList");
+
+            productList.innerHTML = "";
+
+            if (products.length === 0) {
+                productList.innerHTML = `
+                    <tr>
+                        <td colspan="3">No products found.</td>
+                    </tr>
+                `;
+                return;
+            }
+
+            products.forEach(function (product) {
+                productList.innerHTML += `
+                    <tr>
+                        <td>${product.name}</td>
+                        <td>$${product.price.toFixed(2)}</td>
+                        <td>${product.description}</td>
+                    </tr>
+                `;
+            });
+        }
+
+        function loadUpdateList() {
+            let select = document.getElementById("updateSelect");
+
+            select.innerHTML = '<option value="">Select a product</option>';
+
+            products.forEach(function (product) {
+                select.innerHTML += `
+                    <option value="${product.id}">
+                        ${product.id} - ${product.name}
+                    </option>
+                `;
+            });
+        }
+
+        function selectProductToUpdate() {
+            let id = parseInt(document.getElementById("updateSelect").value);
+
+            let product = products.find(function (product) {
+                return product.id === id;
+            });
+
+            if (product) {
+                document.getElementById("updateId").value = product.id;
+                document.getElementById("updateName").value = product.name;
+                document.getElementById("updateDescription").value = product.description;
+                document.getElementById("updatePrice").value = product.price;
+            }
+        }
+
+        function updateProduct(event) {
+            event.preventDefault();
+
+            let id = parseInt(document.getElementById("updateId").value);
+
+            let product = products.find(function (product) {
+                return product.id === id;
+            });
+
+            if (!product) {
+                document.getElementById("updateMessage").textContent = "Product not found.";
+                return;
+            }
+
+            product.name = document.getElementById("updateName").value;
+            product.description = document.getElementById("updateDescription").value;
+            product.price = parseFloat(document.getElementById("updatePrice").value);
+
+            document.getElementById("updateMessage").textContent = "Product updated successfully!";
+
+            loadUpdateList();
+            document.getElementById("updateSelect").value = id;
+        }
+
+        function loadDeleteList() {
+            let deleteList = document.getElementById("deleteList");
+
+            deleteList.innerHTML = "";
+
+            if (products.length === 0) {
+                deleteList.innerHTML = "<p style='text-align:center;'>No products found.</p>";
+                return;
+            }
+
+            products.forEach(function (product) {
+                deleteList.innerHTML += `
+                    <div class="product">
+                        <h3>${product.name}</h3>
+                        <p><strong>ID:</strong> ${product.id}</p>
+                        <p><strong>Price:</strong> $${product.price.toFixed(2)}</p>
+                        <p><strong>Description:</strong> ${product.description}</p>
+                        <button class="delete-button" onclick="deleteProduct(${product.id})">
+                            Delete
+                        </button>
+                    </div>
+                `;
+            });
+        }
+
+        function deleteProduct(id) {
+            let confirmation = confirm("Are you sure you want to delete this product?");
+
+            if (confirmation) {
+                products = products.filter(function (product) {
+                    return product.id !== id;
+                });
+
+                loadDeleteList();
+            }
+        }</script>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <header>
+            <h1>Product Management</h1>
+        </header>
+
+        <nav>
+            <a href="#" onclick="showView('create', event)" class="active">Create Product</a>
+            <a href="#" onclick="showView('read', event)">Read Products</a>
+            <a href="#" onclick="showView('update', event)">Update Product</a>
+            <a href="#" onclick="showView('delete', event)">Delete Product</a>
+        </nav>
+
+        <section id="create" class="view active">
+            <h2>Create Product</h2>
+
+            <form onsubmit="createProduct(event)">
+                <input type="text" id="productName" placeholder="Product Name" required>
+
+                <textarea id="productDescription" placeholder="Product Description" required></textarea>
+
+                <input type="number" id="productPrice" placeholder="Price" step="0.01" min="0" required>
+
+                <button type="submit">Create Product</button>
+            </form>
+
+            <p id="createMessage" style="text-align:center;"></p>
+        </section>
+
+        <section id="read" class="view">
+            <div class="product-table-container">
+                <h2>Product List</h2>
+
+                <button onclick="readProducts()">Refresh Products</button>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Name</th>
+                            <th>Price</th>
+                            <th>Description</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="productList"></tbody>
+                </table>
+            </div>
+        </section>
+
+        <section id="update" class="view">
+            <h2>Update Product</h2>
+
+            <select id="updateSelect" onchange="selectProductToUpdate()">
+                <option value="">Select a product</option>
+            </select>
+
+            <form onsubmit="updateProduct(event)">
+                <input type="hidden" id="updateId">
+
+                <input type="text" id="updateName" placeholder="Product Name" required>
+
+                <textarea id="updateDescription" placeholder="Product Description" required></textarea>
+
+                <input type="number" id="updatePrice" placeholder="Price" step="0.01" min="0" required>
+
+                <button type="submit">Save Changes</button>
+            </form>
+
+            <p id="updateMessage" style="text-align:center;"></p>
+        </section>
+
+        <section id="delete" class="view">
+            <h2>Delete Product</h2>
+
+            <div id="deleteList"></div>
+        </section>
+
+    </div>
+
+    
+
+</body>
+</html>

@@ -1,0 +1,150 @@
+@media screen and (max-width: 768px) {
+
+    .introduction {
+        flex-direction: column-reverse;
+        text-align: center;
+        padding: 40px 5%;
+    }
+
+    .buttons {
+        justify-content: center;
+        flex-wrap: wrap;
+    }
+
+    .projects-list {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .profile-image img {
+        width: 230px;
+        height: 250px;
+    }
+
+    .menu-toggle {
+        display: block;
+    }
+
+    .navbar {
+        flex-wrap: wrap;
+    }
+
+    .nav-links {
+        display: none;
+        flex-direction: column;
+        width: 100%;
+        text-align: center;
+        padding-top: 20px;
+    }
+
+    .nav-links.show {
+        display: flex;
+    }
+}
+
+@media screen and (max-width: 500px) {
+
+    .projects-list {
+        grid-template-columns: 1fr;
+    }
+
+    .introduction h1 {
+        font-size: 28px;
+    }
+}
+
+@media screen and (max-width: 768px) {
+
+    .about-page {
+        padding: 30px 5%;
+    }
+
+    .about-introduction h1 {
+        font-size: 28px;
+    }
+
+    .about-skills {
+        justify-content: center;
+    }
+
+}
+
+@media screen and (max-width: 768px) {
+
+    .skills-page {
+        padding: 30px 5%;
+    }
+
+    .skills-introduction h1 {
+        font-size: 28px;
+    }
+
+    .category-content {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+}
+
+@media screen and (max-width: 500px) {
+
+    .category-content {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+@media screen and (max-width: 900px) {
+
+    .project-gallery {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+}
+
+@media screen and (max-width: 600px) {
+
+    .projects-page {
+        padding: 30px 5%;
+    }
+
+    .projects-introduction h1 {
+        font-size: 28px;
+    }
+
+    .project-gallery {
+        grid-template-columns: 1fr;
+    }
+
+    .project-filters {
+        flex-direction: column;
+    }
+
+    .filter-button {
+        width: 100%;
+    }
+
+}
+
+@media screen and (max-width: 600px) {
+
+    .contact-page {
+        padding: 30px 5%;
+    }
+
+    .contact-details {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+@media screen and (max-width: 500px) {
+
+    .footer-navigation,
+    .footer-socials {
+        gap: 12px;
+    }
+
+    .site-footer {
+        padding: 25px 5%;
+    }
+
+}

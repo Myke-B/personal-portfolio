@@ -1,0 +1,148 @@
+﻿<!DOCTYPE html>
+
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+    <meta charset="utf-8" />
+    <title>Portfolio! - CONTACT</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+
+    <script src="js/validation.js" defer></script>
+</head>
+<body>
+
+    <header>
+        <nav class="navbar">
+            <a href="index.html" class="logo">MyPortfolio</a>
+
+            <button class="menu-toggle" id="menuToggle">☰</button>
+
+            <ul class="nav-links" id="navLinks">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="skills.html">Skills</a></li>
+                <li><a href="projects.html">Projects</a></li>
+                <li><a href="game.html">Game</a></li>
+                <li><a href="contact.html" class="active">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="contact-page">
+
+        <section class="contact-introduction">
+            <h1>Contact Me</h1>
+            <p>
+                Have a question, opportunity, or project in mind?
+                Feel free to contact me using the information below
+                or send me a message through the contact form.
+            </p>
+        </section>
+
+        <section class="contact-information">
+            <h2>My Contact Information</h2>
+
+            <div class="contact-details">
+
+                <div class="contact-card">
+                    <h3>Full Name</h3>
+                    <p>Mykal Anthony Blandino</p>
+                </div>
+
+                <div class="contact-card">
+                    <h3>Professional Email</h3>
+                    <p>
+                        <a href="mailto:mykal.blandino@gmail.com">
+                            mykal.blandino@gmail.com
+                        </a>
+                    </p>
+                </div>
+
+                <div class="contact-card">
+                    <h3>GitHub</h3>
+                    <p>
+                        <a href="https://github.com/Myke-B" target="_blank">
+                            View My GitHub
+                        </a>
+                    </p>
+                </div>
+
+                <div class="contact-card">
+                    <h3>LinkedIn</h3>
+                    <p>
+                        <a href="https://www.linkedin.com/in/mykal-blandino-93aa6537b/" target="_blank">
+                            View My LinkedIn
+                        </a>
+                    </p>
+                </div>
+
+            </div>
+        </section>
+
+        <section class="contact-form-section">
+
+            <h2>Send Me a Message</h2>
+
+            <form id="contactForm">
+
+                <div class="form-group">
+                    <label for="fullName">Full Name</label>
+                    <input type="text" id="fullName" name="fullName">
+                    <p class="error-message" id="nameError"></p>
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Email Address</label>
+                    <input type="text" id="email" name="email">
+                    <p class="error-message" id="emailError"></p>
+                </div>
+
+                <div class="form-group">
+                    <label for="subject">Subject</label>
+                    <input type="text" id="subject" name="subject">
+                    <p class="error-message" id="subjectError"></p>
+                </div>
+
+                <div class="form-group">
+                    <label for="message">Message</label>
+                    <textarea id="message" name="message" rows="6"></textarea>
+                    <p class="error-message" id="messageError"></p>
+                </div>
+
+                <button type="submit" class="contact-button">
+                    Submit Message
+                </button>
+
+                <p id="successMessage"></p>
+
+            </form>
+
+        </section>
+
+    </main>
+
+    <footer class="site-footer">
+
+        <h3>Mykal A. Blandino</h3>
+
+        <p>&copy; <span id="currentYear"></span> Mykal A. Blandino. All Rights Reserved.</p>
+
+        <div class="footer-navigation">
+            <a href="index.html">Home</a>
+            <a href="about.html">About</a>
+            <a href="skills.html">Skills</a>
+            <a href="projects.html">Projects</a>
+            <a href="game.html">Game</a>
+            <a href="contact.html">Contact</a>
+        </div>
+
+        <div class="footer-socials">
+            <a href="https://github.com/Myke-B" target="_blank">GitHub</a>
+            <a href="https://www.linkedin.com/in/mykal-blandino-93aa6537b/" target="_blank">LinkedIn</a>
+        </div>
+
+    </footer>
+
+</body>
+</html>

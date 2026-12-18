@@ -1,0 +1,96 @@
+﻿<!DOCTYPE html>
+
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+    <style>
+        body {
+            margin: 20px;
+            font-size: 14px;
+        }
+        table {
+            border-collapse: collapse;
+            width: 100%;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+        caption {
+            font-size: 22px;
+            font-weight: bold;
+            text-align: left;
+            color: #8f0500
+        }
+        th {
+            background: #f5a85f;
+            color: #000000;
+            font-weight:bold;
+        }
+        th,
+        td {
+            border: 2px solid #8f0500;
+            
+            text-align: center;
+        }
+        .break {
+            background: #ababab;
+        }
+        .hours {
+            background: #ffe169;
+            font-weight:bold;
+        }
+    </style>
+    <meta charset="utf-8" />
+    <title>Question 1: HTML Table</title>
+</head>
+<body>
+    <table>
+        <caption>
+            Weekly Class Timetable - Fall Term
+        </caption>
+            <tr>
+                <th rowspan="2">Time</th>
+                <th colspan="5">Days of the week</th>
+            </tr>
+            <tr>
+                <th>Monday</th>
+                <th>Tuesday</th>
+                <th>Wednesday</th>
+                <th>Thursday</th>
+                <th>Friday</th>
+            </tr>
+            <tr>
+                <th>8:30 - 10:30</th>
+                <td rowspan="2">Java Programming <br /> Room B-214</td>
+                <td>Databases</td>
+                <td rowspan="3" class="break">Lab Day <br /> (Open Workshop)</td>
+                <td>Databases</td>
+                <td>Web Design</td>
+            </tr>
+            <tr>
+                <th>10:45-12:45</th>
+                <td>Mathematics</td>
+                <td>Mathematics</td>
+                <td>Web Design</td>
+            </tr>
+            <tr>
+                <th>12:45-1:45</th>
+                <td colspan="2" class="break">Lunch Break</td>
+                <td class="break">Lunch Break</td>
+                <td class="break">Lunch</td>
+            </tr>
+            <tr>
+                <th>1:45-3:45</th>
+                <td>English</td>
+                <td colspan="2">Android Development <br /> Room C-101</td>
+                <td>Project Meeting</td>
+                <td>Free Period</td>
+            </tr>
+            <tr>
+                <th>Total Hours</th>
+                <td class="hours">4</td>
+                <td class="hours">6</td>
+                <td class="hours">4</td>
+                <td class="hours">6</td>
+                <td class="hours">4</td>
+            </tr>
+    </table>
+</body>
+</html>

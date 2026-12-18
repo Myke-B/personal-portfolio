@@ -1,0 +1,156 @@
+﻿<!DOCTYPE html>
+
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+    <style>
+
+        .sector {
+            display: none;
+        }
+
+        .active {
+            display: block;
+        }
+
+        label,
+        .label {
+            display: block;
+            font-weight: 600;
+            font-size: 13px;
+            margin: 14px 0 6px;
+        }
+
+        .inline label {
+            display: inline-block;
+            font-weight: 600;
+            margin: 0 14px 0 0;
+        }
+
+        button {
+            width: 100%;
+            margin-top: 18px;
+            padding: 11px;
+            border: 0;
+            border-radius: 6px;
+            background: crimson;
+            color: #fff;
+            font-weight: bold;
+            font-size: 14px;
+            cursor: pointer;
+        }
+
+            button:hover {
+                background: #1d4ed8;
+            }
+
+        .error-text {
+            display: block; 
+            color: red; 
+            font-size: 12px; 
+            margin-top: 4px; 
+        }
+    </style>
+    <meta charset="utf-8" />
+    <title>Question 2</title>
+    <script id="modular">
+     function showSector(sectorId) {
+         console.log(sectorId)
+         document.querySelectorAll('.sector').forEach(sector => { sector.classList.remove('active') });
+         document.getElementById(sectorId).classList.add('active');
+     }
+    </script>
+</head>
+<body style="background-color:black; color:white;">
+    <h1 style="color:lightseagreen">Register Player</h1>
+    <div id="first" class="sector active">
+        <h2>Step1: Basic Information</h2>
+
+        <label for="tag">Gamer Tag:</label>
+        <input type="text"
+               id="tag"
+               name="tag"
+               required />
+        <small class="error-text">Gamer Tag must be 3-15 letters, numbers or underscores (_)</small>
+
+        <label for="age">Age:</label>
+        <input type="number"
+               id="age"
+               name="age"
+               required />
+        <small class="error-text">Age must be a whole number between 10 and 99</small>
+
+        <label>Platform:</label>
+        <div class="inline">
+            <label><input type="radio" name="PC" value="1" /> PC</label>
+            <label><input type="radio" name="Console" value="2" /> Console</label>
+            <label><input type="radio" name="Mobile" value="3" /> Mobile</label>
+        </div>
+
+        <button onclick="showSector('second')">NEXT</button><br />
+    </div>
+
+    <div id="second" class="sector">
+        <h2>Step 2: Contact Information</h2>
+
+        <label for="phone">Phone Number:</label>
+        <input type="tel"
+               id="phone"
+               name="phone"
+               required />
+        <small class="error-text">Phone Number must be exactly 10 digits long</small>
+
+        <label for="email">Email</label>
+        <input type="email"
+               id="email"
+               name="email"
+               required />
+        <small class="error-text">Must enter a valid Email address</small>
+
+        <label for="city">City:</label>
+        <input type="text"
+               id="city"
+               name="city"
+               required />
+        <small class="error-text">City is required</small>
+
+        <button onclick="showSector('first')">BACK</button>
+        <button onclick="showSector('third')">NEXT</button>
+    </div>
+
+    <div id="third" class="sector">
+        <h2>Step 3: Gamer Profilen</h2>
+
+        <label for="info">Favourite Games:</label>
+        <textarea id="games"
+                  name="games"></textarea>
+
+        <label for="date">Join Date</label>
+        <input type="date" id="date" name="date" value="yyyy-mm-dd" />
+        <small class="error-text">Join Date cannot be in the future</small>
+
+        <label for="genre">Favourite Genre:</label>
+        <select id="genre" name="genre">
+            <option>Choose</option>
+            <option>Action</option>
+            <option>RPG</option>
+            <option>Puzzle</option>
+            <option>Strategy</option>
+        </select>
+
+        <label for="team">Team Assigned:</label>
+        <select id="team" name="team">
+            <option>Choose</option>
+            <option>Pheonix</option>
+            <option>Dragon</option>
+            <option>Falcon</option>
+        </select>
+        <small class="error-text">Please select a team</small>
+
+        <button onclick="showSector('second')">BACK</button>
+        <button onclick="showSector('success')">SUBMIT</button>
+    </div>
+    <div id="third" class="sector">
+        <h1 style="color:lightseagreen">Player Registered Successfully!</h1>
+    </div>
+</body>
+</html>

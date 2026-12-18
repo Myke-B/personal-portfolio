@@ -1,0 +1,163 @@
+﻿<!DOCTYPE html>
+
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+    <style>
+        body {
+            font-family: -apple-system, Arial, sans-serif;
+            background: #f8f9fb;
+            margin: 0;
+            padding: 30px;
+            color:darkred;
+        }
+        form {
+            max-width: 620px;
+            margin: auto;
+            background: #fff;
+            padding: 24px;
+            border: 3px solid crimson;
+            border-radius: 10px;
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
+        }
+        h1 {
+            text-align: center;
+            font-size: 22px;
+            color:crimson
+        }
+        label,
+        .label {
+            display: block;
+            font-weight: 600;
+            font-size: 13px;
+            margin: 14px 0 6px;
+        }
+        input[type="text"],
+        input[type="email"],
+        input[type="password"],
+        input[type="date"],
+        select,
+        textarea {
+            width: 100%;
+            box-sizing: border-box;
+            padding: 9px;
+            border: 1px solid crimson;
+            border-radius: 6px;
+            background: #fff;
+        }
+        .inline label {
+            display: inline-block;
+            font-weight: 600;
+            margin: 0 14px 0 0;
+            color:black;
+        }
+        button {
+            width: 100%;
+            margin-top: 18px;
+            padding: 11px;
+            border: 0;
+            border-radius: 6px;
+            background: crimson;
+            color: #fff;
+            font-weight: bold;
+            font-size: 14px;
+            cursor: pointer;
+        }
+
+            button:hover {
+                background: #1d4ed8;
+            }
+    </style>
+    <meta charset="utf-8" />
+    <title>Question 3: Form</title>
+</head>
+<body>
+    <form action="#" method="post">
+        <h1>Customer Feedback Survey</h1>
+
+        <section>
+            <label for="name">First Name</label>
+            <input type="text"
+                   id="name"
+                   name="name"
+                   placeholder="First name"
+                   required />
+
+            <label for="lname">Last Name</label>
+            <input type="text"
+                   id="lname"
+                   name="lname"
+                   placeholder="Last name"
+                   required />
+        </section>
+
+        <label for="email">Email</label>
+        <input type="email"
+               id="email"
+               name="email"
+               placeholder="you@mail.com"
+               required />
+
+        <label for="website">Website</label>
+        <input type="url"
+               id="website"
+               name="website"
+               placeholder="https://"
+               required />
+
+        <label for="password">Password (min 8 characters)</label>
+        <input type="password"
+               id="password"
+               name="password"
+               placeholder="Enter password"
+               required />
+
+        <label for="dob">Visit Date</label>
+        <input type="date" id="visit" name="visit" value="yyyy-mm-dd" />
+
+        <label for="source">How did you hear about us?</label>
+        <select id="source" name="source">
+            <option value="">Choose or type</option>
+            <option>Instagram</option>
+            <option>Facebook</option>
+            <option>TV ad</option>
+        </select>
+
+        <div class="label">Overall Rating</div>
+        <div class="inline">
+            <label><input type="radio" name="rating" value="1" /> 1</label>
+            <label><input type="radio" name="rating" value="2" /> 2</label>
+            <label><input type="radio" name="rating" value="3" /> 3</label>
+            <label><input type="radio" name="rating" value="4" /> 4</label>
+            <label><input type="radio" name="rating" value="5" /> 5</label>
+        </div>
+
+        <div class="label">What did you like?</div>
+        <div class="inline">
+            <label>
+                <input type="checkbox" name="service" value="service" />
+                Service
+            </label>
+            <label><input type="checkbox" name="service" value="price" /> Price</label>
+            <label>
+                <input type="checkbox" name="service" value="Quality" />
+                Quality
+            </label>
+        </div>
+
+        <label for="resume">Upload a photo</label>
+        <input type="file" id="photo" name="photo" accept="image/*" />
+
+        <label for="info">Comments</label>
+        <textarea id="comments"
+                  name="comments"
+                  placeholder="Your comments..."></textarea>
+        <label>
+            <input type="checkbox" name="agreement" value="agree" /> I agree to the privacy policy
+
+        </label>
+
+        <button type="submit">Send Feedback</button>
+        <button style="background: #808080" type="reset">Clear</button>
+    </form>
+</body>
+</html>

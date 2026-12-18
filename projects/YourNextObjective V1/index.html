@@ -1,0 +1,350 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <style>
+        .sector {
+            display: none;
+        }
+
+        .active {
+            display: block;
+        }
+
+        .title {
+            text-align: center;
+            color: darkgoldenrod;
+            outline: 3px groove double white;
+            font: bold 40px Courier New;
+        }
+
+        button {
+            background: none;
+            border: none;
+            color: #00ff92;
+            text-decoration: underline;
+            cursor: pointer;
+            padding: 0;
+            font-family: inherit;
+            display: block;
+            margin: 0 auto;
+            font:normal 25px Courier New;
+        }
+
+        p {
+            color: white;
+            font: Courier New;
+            font-style: italic
+        }
+
+        h2, h3 {
+            color: white;
+            font: Courier New;
+        }
+
+        .agent {
+            color: aquamarine;
+            font-style: normal
+        }
+
+        .self {
+            color: crimson;
+            font-style: normal
+        }
+    </style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your Next Objective</title>
+    <script id="modular">
+        function showSector(sectorId) {
+            console.log(sectorId)
+            document.querySelectorAll('.sector').forEach(sector => { sector.classList.remove('active') });
+            document.getElementById(sectorId).classList.add('active');
+        }
+    </script>
+    <script id="tips">
+        function toggleText() {
+            var textBlock = document.getElementById("Instructions");
+            textBlock.style.display = "block";
+        }
+    </script>
+    <script id="pathing">
+        let storyIndex = 0;
+        let x = 0;
+
+        function DefaultAnswer(answer) {
+            return "<p class=\"self\">Me: I'm not sure if telling him to " + answer + " is the right play, let me rethink this.</p>";
+        }
+        function ClickAnswer() {
+            console.log("Current storyIndex:", storyIndex);
+            let answer = document.getElementById("userAnswer").value.toLowerCase();
+            let prompt = "";
+
+            switch (storyIndex) {
+                case 0:
+                    if (answer.includes("bodycam") && answer.includes("on") !== -1) {
+                        prompt = "<p class=\"agent\">Agent: Oh shit you're right! I'm activating the bodycam now</p><p>You hear a loud ringing as your monitor fills with colour and you see your agent</p><img src=\"Story1Spy.jpg\" alt=\"The agent\" width=\"500\"><p class=\"agent\">Agent: Wow that was loud, good thing you reminded me to turn it on while Im still far from any potential threats.</p><p class=\"agent\">Agent: Ok, what's next?</p>";
+                        storyIndex = 1;
+                        console.log("Bodycam route selected. New storyIndex:", storyIndex);
+                        x = 0;
+                    }
+                    else if (answer.includes("look") && answer.includes("way in") !== -1) {
+                        prompt = "<p class=\"agent\">Agent: You got it boss! Let me just look through my duffel here...</p><p>You listen as he rummages through a bag, lots of clanking and shuffling, followed by a squeaky toy.</p><p class=\"agent\">Agent: Woops, looks like my dog left me a surprise!</p><p class=\"agent\">Agent: Well I found my binoculars, so let's take a look here...</p><p>There's a moment of silence.</p><p class=\"agent\">Agent: They really closed off all the windows and stuff, guess I brought my snipe for nothing.</p><p class=\"agent\">Agent: But I see an unguarded vent on the west wall, that's my entry point.</p><p>You listen as he sets up a device and a prominent whip sound follows.</p><p class=\"agent\">Agent: Alright, I'm ziplining over.</p><p>You hear an irritatting whirring as the agent zips over to the building.</p><p class=\"agent\">Agent: I've made it into the building but the vent branches into two paths, <strong>what's next</strong>?</p>";
+                        storyIndex = 2;
+                        x = 0;
+                    }
+                    else {
+                        prompt = DefaultAnswer(answer);
+                        if (x == 3) {
+                            prompt = "<p class=\"self\">Me: I think we should try and <strong>look for a way in</strong>.</p>";
+                        }
+                        else {
+                            x += 1;
+                        }
+                    }
+                    break;
+                case 1:
+                    console.log("CASE 1 REACHED");
+                    if (answer.includes("look") && answer.includes("way in") !== -1) {
+                        prompt = "<p class=\"agent\">Agent: You got it boss! Let me just look through my duffel here...</p><img src=\"Duffel.png\" alt=\"The bag\" width=\"500\"><p>You watch as he rummages through a bag, lots of clanking and shuffling, followed by a squeaky toy.</p><p class=\"agent\">Agent: Woops, looks like my dog left me a surprise!</p><p class=\"agent\">Agent: Well I found my binoculars, so let's take a look here...</p><p>There's a moment of silence.</p><p class=\"agent\">Agent: They really closed off all the windows and stuff, guess I brought my snipe for nothing.</p><p class=\"agent\">Agent: But I see an unguarded vent on the west wall, that's my entry point.</p><p>He pulls out a hook on a rope.</p><img src=\"Hook.jpg\" alt=\"The hook\" width=\"500\"><p class=\"agent\">Agent: Alright, I'm going to grapple over.</p><p>You observe as the agent masterfully swings his hook into the vent and begins his way to the building.</p > <p class=\"agent\">Agent: I've made it into the building but the vent branches into two paths, <strong>what's next</strong>?</p>";
+                        storyIndex = 3;
+                        x = 0;
+                    }
+                    else {
+                        prompt = DefaultAnswer(answer);
+                        if (x == 3) {
+                            prompt = "<p class=\"self\">Me: I think we should try and <strong>look for a way in</strong>.</p>";
+                        }
+                        else {
+                            x += 1;
+                        }
+                    }
+                    break;
+                case 2:
+                    console.log("CASE 2 REACHED");
+                    if (answer.includes("right")) {
+                        prompt = "<p>You hear him drop down from the vent.</p><p class=\"agent\">Agent: Ok, I'm in some.. bathroom?</p><p>you hear as he unzips something</p><p class=\"agent\">Agent: I've just got to take care of something while I'm here.</p><p>The line cuts off for a moment.<br /> ... <br />The line picks back up as.</p><p class=\"agent\">Agent: So where's the president again? I have this map on me but it's mostly blank.</p><p class=\"agent\">Agent: The only locations listed are the confrerence room and the main office, so where should I go?</p>";
+                        storyIndex = 4;
+                        x = 0;
+                    }
+                    else if (answer.includes("left")) {
+                        prompt = "<p class=\"agent\">Agent: Mmmmm, something smells good this way.</p><p>You hear as he drops down into the room.</p><p class=\"agent\">Agent: It's a kitchen!</p><p class=\"agent\">Agent: I think I see some cupcakes with chocolate frosting, and I did skip breakfast to get here on time...</p><p class=\"agent\">Agent: I don't think anyone would notice if I take one right</p><p>There's a moment of awkward silence with subtle chewing sounds.</p><p class=\"agent\">Agent: This cupcake tastes a little weird, does anyone feel hot?</p><p class=\"agent\">Agent: let me check something.</p><p>You listen as he open a trash can, followed by a weak gasp.</p><p class=\"agent\">Agent: Uh, boss <em>cough cough</em> I just had some Nutello<sub>(for copyright purposes)</sub> and I'm deadly allergic to this stuff.</p><p>You hear him start gasping for air.</p><p class=\"agent\">Agent: I'm not sure if I can make it boss, but I'm still listening, so what's...next.....?</p><br /><br /><button onclick=\"showSector('dead')\"><h3>What's Next?</h3></button>";
+                        x = 0;
+                    }
+                    else {
+                        prompt = DefaultAnswer(answer);
+                        if (x == 3) {
+                            prompt = "<p class=\"self\">Me: <strong>Left</strong> or <strong>Right</strong>. Those are my two options.</p>";
+                        }
+                        else {
+                            x += 1;
+                        }
+                    }
+                    break;
+                case 3:
+                    console.log("CASE 3 REACHED");
+                    if (answer.includes("right")) {
+                        prompt = "<p>You watch him drop down from the vent.</p><p class=\"agent\">Agent: Ok, I'm in some.. bathroom?</p><img src=\"Bathroom.jpg\" alt = \"Bathroom\" width:\"500\"><p>The camera cuts as you hear him unzip something</p><p class=\"agent\">Agent: I've just got to take care of something while I'm here.</p><p>The line cuts off for a moment.<br /> ... <br />The line picks back up followed by the camera.</p><p class=\"agent\">Agent: So where's the president again? I have this map on me but it's mostly blank, let me just mark my current location real quick...</p><img src=\"Map.png\" alt=\"the map\" width=\"500\"><p class=\"agent\">Agent: Here you go. the only other locations listed are the confrerence room and the main office, so where should I go?</p>";
+                        storyIndex = 5;
+                        x = 0;
+                    }
+                    else if (answer.includes("left")) {
+                        prompt = "<p class=\"agent\">Agent: Mmmmm, something smells good this way.</p><p>You watch as he drops down into the room.</p><p class=\"agent\">Agent: It's a kitchen!</p><img src=\"Kitchen.jpg\" alt = \"kitchen\" width:\"500\"><p class=\"agent\">Agent: I think I see some cupcakes with chocolate frosting, and I did skip breakfast to get here on time...</p><p class=\"agent\">Agent: I don't think anyone would notice if I take one right</p><img src=\"Cupcake.webp\" alt=\"Cupcake\" width:\"500\"><p>There's a moment of awkward silence with subtle chewing sounds.</p><p class=\"agent\">Agent: This cupcake tastes a little weird, does anyone feel hot?</p><p class=\"agent\">Agent: let me check something.</p><p>You observe as he open a trash can, followed by a weak gasp.</p><p class=\"agent\">Agent: Uh, boss <em>cough cough</em> I just had some Nutello<sub>(for copyright purposes)</sub> and I'm deadly allergic to this stuff.</p><p>You hear him start gasping for air.</p><p class=\"agent\">Agent: I'm not sure if I can make it boss, but I'm still listening, so what's...next.....?</p><br /><br /><button onclick=\"showSector('dead')\"><h3>What's Next?</h3></button>";
+                        x = 0;
+                    }
+                    else {
+                        prompt = DefaultAnswer(answer);
+                        if (x == 3) {
+                            prompt = "<p class=\"self\">Me: <strong>Left</strong> or <strong>Right</strong>. Those are my two options.</p>";
+                        }
+                        else {
+                            x += 1;
+                        }
+                    }
+                    break;
+                case 4:
+                    console.log("CASE 4 REACHED");
+                    if (answer.includes("office")) {
+                        prompt = "<p class=\"agent\">Agent: Ok, I'm going to see if I can get by without any trouble.</p><p>You listen closely for any sounds in case he misses something, but it's quiet.</p><p class=\"agent\">Agent: I made it to the office, but there's nobody here, no Arnuld nor staff. Weird.</p><p class=\"agent\">Agent: Maybe I should take advantage of this so go through some documents...</p><p class\"self\">Me: That's not important right now, we need to focus on the operation at hand. We can get those files later.</p><p class=\"agent\">Agent: I guess you're right, I can leave him a little gift in here or I can try the conference room.</p><p class=\"agent\">Agent: The gift being a helping of cyanide of course. so <strong>what's next</strong>?</p>";
+                        storyIndex = 6;
+                        x = 0;
+                    }
+                    else if (answer.includes("conference room")) {
+                        prompt = "<p class=\"agent\">Agent: Alright, the conference room should be easy to enter.</p><p>You hear him salute some members of staff as he makes his way to the conference room.</p><p class=\"agent\">Agent: Alright I'm at the conference room, and people are starting to go in, I think he has a speech today then.</p><p class=\"agent\">Agent: I'll get a nice seat with a good angle so you can see through the bodycam.</p><p>There's a moment of awkward whispers as you think to yourself, he forgot to turn on his bodycam didn't he.</p><p class=\"agent\">Agent: Alright I've got a good spot, kind of in the corner, out of the way, but with a clean shot at the podium.</p><p class=\"agent\">Agent: Here he comes.</p><p>You listen as the ambient noise around your agent is replaced by a national anthem.</p><p class=\"agent\">Agent: So let me know when to take the shot boss.</p><p class=\"self\">Me: I can't see anything, should I tell him to turn on his bodycam, or do I just make him take the shot?</p>";
+                        storyIndex = 7;
+                        x = 0;
+                    }
+                    else {
+                        prompt = DefaultAnswer(answer);
+                        if (x == 3) {
+                            prompt = "<p class=\"self\">Me: The map listed <strong>Office</strong> and <strong>Conference Room</strong>. I should tell him one of those. </p>";
+                        }
+                        else {
+                            x += 1;
+                        }
+                    }
+                    break;
+                case 5:
+                    console.log("CASE 5 REACHED");
+                    if (answer.includes("office")) {
+                        prompt = "<p class=\"agent\">Agent: Ok, I'm going to see if I can get by without any trouble.</p><p>You watch closely for anything in case he misses something, and you notice a security camera that he seems to have missed.</p><img src=\"Camera.jpg\" alt=\"Security camera\" width=\"500\"><p class=\"self\">Me: Do not go to the office, it's being watched by a camera on your right.</p><p class=\"agent\">Agent: Woah good eye boss, then I'll head to the conference room inconspicuously.</p><p>You watch him salute some members of staff as he makes his way to the conference room.</p><p class=\"agent\">Agent: Alright I'm at the conference room, and people are starting to go in, I think he has a speech today then.</p><img src=\"Conference.jpg\" alt=\"Conference room\" width=\"500\"><p class=\"agent\">Agent: I'll get a nice seat with a good angle so you can see through the bodycam.</p><p>There's a moment of awkward whispers as he finds his seat.</p><p class=\"agent\">Agent: Alright I've got a good spot, kind of in the corner, out of the way, but with a clean shot at the podium.</p><p class=\"agent\">Agent: Here he comes.</p><p>You hear the ambient noise around your agent be replaced by a national anthem as your target walks onto the stage.</p><img src=\"Arnuld.jpg\" alt=\"The Dictator\" width=\"500\"><p class=\"agent\">Agent: Alright, should I wait or take the shot, <strong>what's next</strong>?</p>";
+                        storyIndex = 8;
+                        x = 0;
+                    }
+                    else if (answer.includes("conference room")) {
+                        prompt = "<p class=\"agent\">Agent: Alright, the conference room should be easy to enter.</p><p>You watch him salute some members of staff as he makes his way to the conference room.</p><p class=\"agent\">Agent: Alright I'm at the conference room, and people are starting to go in, I think he has a speech today then.</p><img src=\"Conference.jpg\" alt=\"Conference room\" width=\"500\"><p class=\"agent\">Agent: I'll get a nice seat with a good angle so you can see through the bodycam.</p><p>There's a moment of awkward whispers as he finds his seat.</p><p class=\"agent\">Agent: Alright I've got a good spot, kind of in the corner, out of the way, but with a clean shot at the podium.</p><p class=\"agent\">Agent: Here he comes.</p><p>You hear the ambient noise around your agent be replaced by a national anthem as your target walks onto the stage.</p><img src=\"Arnuld.jpg\" alt=\"The Dictator\" width=\"500\"><p class=\"agent\">Agent: Alright, should I wait or take the shot, <strong>what's next</strong>?</p>";
+                        storyIndex = 8;
+                        x = 0;
+                    }
+                    else {
+                        prompt = DefaultAnswer(answer);
+                        if (x == 3) {
+                            prompt = "<p class=\"self\">Me: The map listed <strong>Office</strong> and <strong>Conference Room</strong>. I should tell him one of those. </p>";
+                        }
+                        else {
+                            x += 1;
+                        }
+                    }
+                    break;
+                case 6:
+                    console.log("CASE 6 REACHED");
+                    if (answer.includes("cyanide")) {
+                        prompt = "<p class=\"agent\">Agent: Alright. Where to put it though?</p><p>You listen as he rummages around the office.</p><p class=\"agent\">Agent: I've got a cup of room temp coffee and a flat soda... If I were a dictator I'd toss the coffee... So I'll put it in the soda!</p><p>He yelps.</p><p class=\"agent\">Agent: So I've been comprimised it seems, it's been nice working with you boss.</p><p>You hear a crunch, then nothing</p><br /><br /><button onclick=\"showSector('dead')\"><h3>What's Next?</h3></button>";
+                        x = 0;
+                    }
+                    else if (answer.includes("conference room")) {
+                        prompt = "<p class=\"agent\">Agent: Alright, I'll make my way out then, nobody was standing guard so it should be fine.</p><p>You hear him open the door and sigh.</p><p class=\"agent\">Agent: Welp I've been caught by like 5 large gentlemen. It's been fun boss.</p><p>You hear a crunch, then nothing</p><br /><br /><button onclick=\"showSector('dead')\"><h3>What's Next?</h3></button>";
+                        x = 0;
+                    }
+                    else {
+                        prompt = DefaultAnswer(answer);
+                        if (x == 3) {
+                            prompt = "<p class=\"self\">Me: He can leave to the <strong>Conference Room</strong> or dose Arnuld with some <strong>Cyanide</strong>. Better do this quickly.</p>";
+                        }
+                        else {
+                            x += 1;
+                        }
+                    }
+                    break;
+                case 7:
+                    console.log("CASE 7 REACHED");
+                    if (answer.includes("shot")) {
+                        prompt = "<p class=\"agent\">Agent: Alright boss.</p><p>You listen as he gets up and a silenced bang is heard.</p><p class=\"agent\">Agent: Shit I missed.</p><p>Another loud bang and subsequent thud</p><br /><br /><button onclick=\"showSector('dead')\"><h3>What's Next?</h3></button>";
+                        x = 0;
+                    }
+                    else if (answer.includes("bodycam") && answer.includes("on") !== -1) {
+                        prompt = "<p class=\"agent\">Agent: Oh shit, I forgot to turn it on.</p><p>You hear him fiddle with the bodycam before a loud ringing hits your ears and your monitor flares to life.</p><p>You see people holding their ears as a security guard yells and points in your direction</p><img src=\"Guard.webp\" alt=\"the guard\" width=\"500\"><p class=\"agent\">Agent: Yowch that was louder than I thout it'd be. I think they spotted me.</p><img src=\"Story2Spy.jpg\" alt=\"Spy Spotted\" width=\"500\"><p class=\"agent\">Agent: You won't want to see this.</p><p>You lose video feed once again, followed by a bang, then nothing</p><br /><br /><button onclick=\"showSector('dead')\"><h3>What's Next?</h3></button>";
+                        x = 0;
+                    }
+                    else {
+                        prompt = DefaultAnswer(answer);
+                        if (x == 3) {
+                            prompt = "<p class=\"self\">Me: He can <strong>Take the shot</strong> or I can remind him to <strong>Turn on his bodycam</strong>. Better do this quickly.</p>";
+                        }
+                        else {
+                            x += 1;
+                        }
+                    }
+                    break;
+                case 8:
+                    console.log("CASE 8 REACHED");
+                    if (answer.includes("shot")) {
+                        prompt = "<p class=\"agent\">Agent: Alright boss.</p><p>You watch as he gets up and a silenced bang is heard.</p><p>Almost as if to make a story with only one good ending, Arnuld D Tomp. bends over as the bullet flies straight into one of the guards</p><p class=\"agent\">Agent: Shit I missed.</p><p>The guards point at your direction and some raise their guns.</p><img src=\"Guard.webp\" alt=\"the guard\" width=\"500\"><p>They fire and the camera feed cuts.</p><br /><br /><button onclick=\"showSector('dead')\"><h3>What's Next?</h3></button>";
+                            x = 0;
+                    }
+                    else if (answer.includes("wait")) {
+                        prompt = "<p>You see Anruld bend over to tie his shoe.</p><p class=\"agent\">Agent: Good thing we didn't shoot right away.</p><img src=\"Arnuld2.jpg\" alt=\"Arnuld Speech\" width=\"500\"><p class=\"agent\">Agent: This guy's voice is really annoying.</p><p>You watch as Tomp begins to fall into a senseless rant</p><p class=\"self\">Me: Ok! Now's our chance, take the shot.</p><p class=\"agent\">Agent: Yes boss.</p><p>You watch as he gets up and a silenced bang is heard.</p><p>Arnuld D. Tomp's body drops hard on the stage as the crowd starts to frenzy.</p><p class=\"agent\">Agent: I'll use this commotion as my cover, pleasure doing business boss.</p><p>Both your audio and visual sources shut off. The job is done.</p><br /><br /><button onclick=\"showSector('win')\"><h3>What's Next?</h3></button>";
+                        x = 0;
+                    }
+                    else {
+                        prompt = DefaultAnswer(answer);
+                        if (x == 3) {
+                            prompt = "<p class=\"self\">Me: He can <strong>Take the shot</strong> or I can <strong>Wait</strong> for better timing. I've got to think carefully.</p>";
+                        }
+                        else {
+                            x += 1;
+                        }
+                    }
+                    break;
+                default:
+
+            }
+
+            document.getElementById("logArea").innerHTML += prompt;
+
+
+        }
+    </script>
+</head>
+<body style="background-color:black">
+    <div id="menu" class="sector active">
+        <h1 class="title">Your Next Objective...</h1>
+        <h2>A Choose Your Own Adventure game from GBNG Studio</h2>
+        <p>A game from the minds of Mykal Blandino and John Caruana</p>
+        <p><sub>subtle reminder game still w.i.p.</sub></p>
+        <button onclick="showSector('plot')">Begin Operation</button><br />
+        <button onclick="toggleText()">How to play</button>
+
+        <div id="Instructions" style="display:none; font:Courier New; text-align:center;">
+            <p>When playing through Your Next Objective, you will be given a blurb of plot and you will be prompted to give a command.</p>
+            <p>The command is a text box where you can type whatever you want, but not every command will work.</p>
+            <p>You will have some context clues and a clear setting to help you make your commands.</p>
+            <p>Each prompt has a minimum of 2 paths that you can go down depending on your entry, so try some new stuff each run.</p>
+            <p>And if you're really lost as to what to type, a hint may be provided</p>
+        </div>
+    </div>
+
+    <div id="plot" class="sector">
+        <h2 style="color:white">The Mission: Assassinate <strong style="color:darkred">Arnuld D. Tomp</strong></h2>
+        <p>
+            The Country of &#9608;&#9608;&#9608;&#9608;&#9608;&#9608; has been under the iron hold of its leader, Arnuld D. Tomp,<br />
+            Special operative &#9608;&#9608;&#9608;&#9608;&#9608;&#9608; was comprimised and revealed sensitive information to &#9608;&#9608;&#9608;&#9608;&#9608;&#9608;<br />
+            The &#9608;&#9608;&#9608;&#9608;&#9608;&#9608; asks you, &#9608;&#9608;&#9608;&#9608;&#9608;&#9608;, to take over Operation &#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9608; in the place of &#9608;&#9608;&#9608;&#9608;&#9608;&#9608;<br />
+            Head of the board &#9608;&#9608;&#9608;&#9608;&#9608;&#9608; has decided that it's in the best interest of &#9608;&#9608;&#9608;&#9608;&#9608;&#9608; and the counrty of &#9608;&#9608;&#9608;&#9608;&#9608;&#9608;<br />
+            if you, &#9608;&#9608;&#9608;&#9608;&#9608;&#9608;, are to guide field agent &#9608;&#9608;&#9608;&#9608;&#9608;&#9608;, who has been given as little information as possible to avoid more leaked information.<br />
+            Agent &#9608;&#9608;&#9608;&#9608;&#9608;&#9608; is on their way to &#9608;&#9608;&#9608;&#9608;&#9608;&#9608;. Make sure their bodycam is active or you may not have the information you need.<br />
+            Please provide them with the proper directives to accomplish Operation &#9608;&#9608;&#9608;&#9608;&#9608;&#9608;. May God bless you &#9608;&#9608;&#9608;&#9608;&#9608;&#9608;.<br />
+            May God bless &#9608;&#9608;&#9608;&#9608;&#9608;&#9608;.
+        </p>
+        <button onclick="showSector('story')">Start Operation &#9608;&#9608;&#9608;&#9608;&#9608;&#9608;</button>
+    </div>
+
+    <div id="story" class="sector">
+        <div id="logArea">
+            <p class="agent">Agent: Hey operator, how's your day been? I'm heading to the site now.</p>
+            <p>The agent's heavy breathing fills your headset as you assume he's rushing to his position.</p>
+            <p class="agent">Agent: Sorry about that, they sent me the coordinates like 10 minutes ago. Something about confidential information or whatever.</p>
+            <p class="agent">Agent: I'm in position, so <strong>what's next</strong> boss? I can look for a way in unless you have something else in mind.</p>
+        </div>
+        <footer>
+            <input type="text" id="userAnswer">
+            <input type="submit" onclick="ClickAnswer()">
+
+        </footer>
+    </div>
+
+    <div id="dead" class="sector">
+        <h2 style="color:white"><strong style="font-size:30px">YOUR AGENT DIED</strong><br />The Vile Dictator Lives On</h2>
+        <img src="Dead.jpg" alt="Tombstone" width="500" />
+
+        <h3>Refresh the page to try again.</h3>
+        <br />
+        <br /> <p>(if you refresh the game you can check out other possible paths!)</p>
+    </div>
+
+    <div id="win" class="sector">
+        <h2 style="color:white">
+            <strong style="font-size:30px">Mission Status: Success</strong>
+            <br /> &#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;'s shackles have been loosened.
+            <br /> Peace may once again return.
+            <br />
+            <br /> Thank you Operative &#9608;&#9608;&#9608;&#9608;&#9608;&#9608;
+        </h2>
+
+        <h3>Refresh the page to try again.</h3>
+        <br />
+        <br /> <p>(if you refresh the game you can check out other possible paths!)</p>
+    </div>
+</body>
+
+</html>
